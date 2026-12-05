@@ -46,9 +46,9 @@
 </script>
 <style>
 :root{
-  --night:#0B1527;
-  --night-2:#0E1F3C;
-  --night-3:#070E19;
+  --night:#080F1D;
+  --night-2:#0B1A30;
+  --night-3:#05090F;
   --ice:#AFC6E8;
   --ice-2:#D8E5F6;
   --sky:#60A5FA;
@@ -123,53 +123,72 @@ button{font-family:inherit}
   background:radial-gradient(closest-side at 50% 30%,rgba(11,21,39,0) 40%,rgba(11,21,39,.55) 100%)}
 .hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:38px;padding-bottom:14px}
 
-/* 로고 모션 */
-.mark-wrap{position:relative;width:clamp(258px,31vw,348px);margin:0 auto;animation:markSettle .9s cubic-bezier(.22,.8,.2,1) 1.9s both}
-@keyframes markSettle{from{transform:translateY(18vh) scale(1.16)}to{transform:translateY(0) scale(1)}}
-.mark{width:100%;aspect-ratio:640/420}
-.mark-svg{width:100%;height:100%;display:block;overflow:visible}
-.mark .head,.mark .body{stroke-linecap:round}
-.mark .person{transform-box:view-box;transform-origin:0 0}
-.mark .p-left{transform:translate(238px,196px) rotate(7deg)}
-.mark .p-right{transform:translate(402px,196px) rotate(-7deg)}
-.mark .frame-path{stroke-dasharray:1200;stroke-dashoffset:0}
-.mark .frame-arrow{opacity:1}
-.mark .arc{opacity:0;stroke-dasharray:72;stroke-dashoffset:72}
-.mark .gl{opacity:1}
-.mark .flash{opacity:0}
-.mark .dot{opacity:0}
-.mark.run .p-left{animation:pl .96s cubic-bezier(.22,.72,.16,1) .08s both}
-.mark.run .p-right{animation:pr .96s cubic-bezier(.22,.72,.16,1) .08s both}
-.mark.run .arc{animation:arcIn .42s ease 1.1s both, arcOut .38s ease 1.74s both}
-.mark.run .dot{animation:dotPulse .8s ease 1.22s 2 both}
-.mark.run .gl-1{animation:glIn .5s cubic-bezier(.2,.9,.25,1) 1.38s both}
-.mark.run .gl-2{animation:glIn .5s cubic-bezier(.2,.9,.25,1) 1.51s both}
-.mark.run .gl-3{animation:glIn .5s cubic-bezier(.2,.9,.25,1) 1.64s both}
-.mark.run .gl-4{animation:glIn .5s cubic-bezier(.2,.9,.25,1) 1.77s both}
-.mark.run .frame-path{animation:drawFrame .62s cubic-bezier(.5,.05,.3,1) 1.88s both}
-.mark.run .frame-arrow{animation:barIn .35s ease 2.24s both}
-.mark.run .flash{animation:flash .85s ease 2.12s both}
+/* 로고 모션 — 공식 로고 실물(assets/logo-full-clean.png)을 잘라 쓴 레이어 */
+.mark-wrap{position:relative;width:clamp(292px,34vw,404px);margin:0 auto}
+.mark{width:100%;aspect-ratio:663/518}
+.mark-stage{position:relative;width:100%;height:100%;transform-origin:50% 38%;transform:scale(1.08)}
+.mark.run .mark-stage{animation:stageSettle 2.5s cubic-bezier(.3,.62,.24,1) both}
+@keyframes stageSettle{0%,70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.motion{position:absolute;inset:0}
+.mark .lay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none;opacity:0;will-change:transform,opacity}
+.mark .lay-black{transform-origin:42.4% 32.2%}
+.mark .lay-blue{transform-origin:62% 31.5%}
+.mark .lay-frame{clip-path:circle(0% at 27.9% 53.7%)}
+.mark .lay-pi,.mark .lay-inf,.mark .lay-times,.mark .lay-int{transform-origin:55% 35%}
+.mark .hero-glow{position:absolute;left:50%;top:33%;width:126%;height:78%;transform:translate(-50%,-50%);
+  border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(158,203,255,.30),rgba(120,170,240,.13) 56%,rgba(96,165,250,0) 80%)}
+.mark .beam{position:absolute;left:55%;top:39.6%;width:11%;height:3px;border-radius:3px;
+  transform:translate(-50%,-50%) scaleX(.04);opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(150,196,255,0),#BFE0FF 22%,#F2F9FF 50%,#BFE0FF 78%,rgba(150,196,255,0));
+  box-shadow:0 0 20px 5px rgba(122,176,250,.34)}
+.mark .beam::after{content:"";position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(closest-side,rgba(226,240,255,.42),rgba(140,190,255,.12) 52%,transparent 72%)}
 
-@keyframes pl{
-  0%{opacity:0;transform:translate(66px,206px) rotate(-15deg)}
-  16%{opacity:1}
-  100%{opacity:1;transform:translate(238px,196px) rotate(7deg)}}
-@keyframes pr{
-  0%{opacity:0;transform:translate(574px,206px) rotate(15deg)}
-  16%{opacity:1}
-  100%{opacity:1;transform:translate(402px,196px) rotate(-7deg)}}
-@keyframes arcIn{from{opacity:0;stroke-dashoffset:72}to{opacity:.85;stroke-dashoffset:0}}
-@keyframes arcOut{from{opacity:.9}to{opacity:0}}
-@keyframes dotPulse{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.5)}}
-@keyframes glIn{from{opacity:0;transform:translateY(12px) scale(.55)}to{opacity:1;transform:none}}
-@keyframes drawFrame{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
-@keyframes barIn{from{opacity:0;transform:translate(-10px,-10px)}to{opacity:1;transform:none}}
-@keyframes flash{0%{opacity:0;transform:scale(.7)}38%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
-.mark .arc{transform-box:fill-box;transform-origin:center}
+/* 최종 상태: 원본 로고 이미지 그대로 (픽셀 무변형) */
+.mark .plate{position:absolute;inset:0;border-radius:14px;overflow:hidden;opacity:0;background:#fff;
+  box-shadow:0 26px 64px rgba(3,9,20,.5),0 2px 10px rgba(3,9,20,.3),0 0 0 1px rgba(173,203,240,.28)}
+.mark .plate img{display:block;width:100%;height:auto}
 
-.replay{display:block;margin:-4px auto 0;background:none;border:0;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;padding:5px 8px;transition:color .2s;opacity:0;animation:replayIn .5s ease 2.55s both}
+.mark.run .hero-glow{animation:glowIn 1.5s ease .1s both}
+.mark.run .lay-black{animation:figL 1.02s cubic-bezier(.16,.84,.24,1) .1s both}
+.mark.run .lay-blue{animation:figR 1.02s cubic-bezier(.16,.84,.24,1) .22s both}
+.mark.run .beam{animation:beamIn .9s cubic-bezier(.3,.7,.3,1) .98s both}
+.mark.run .lay-frame{animation:frameDraw .86s cubic-bezier(.45,.1,.3,1) 1.38s both}
+.mark.run .lay-pi{animation:symIn .46s cubic-bezier(.2,.9,.3,1) 1.56s both}
+.mark.run .lay-inf{animation:symIn .46s cubic-bezier(.2,.9,.3,1) 1.65s both}
+.mark.run .lay-times{animation:symIn .46s cubic-bezier(.2,.9,.3,1) 1.74s both}
+.mark.run .lay-int{animation:symIn .46s cubic-bezier(.2,.9,.3,1) 1.83s both}
+.mark.run .motion{animation:motionOut .34s ease 2.28s both}
+.mark.run .plate{animation:plateIn .56s cubic-bezier(.2,.75,.25,1) 2.24s both}
+
+@keyframes glowIn{0%{opacity:0}26%{opacity:1}100%{opacity:.82}}
+@keyframes figL{
+  0%{opacity:0;transform:translate3d(-58%,0,0) rotate(-11deg) scale(.92)}
+  9%{opacity:1}
+  70%{opacity:1;transform:translate3d(2.4%,0,0) rotate(1.5deg) scale(1.012)}
+  100%{opacity:1;transform:none}}
+@keyframes figR{
+  0%{opacity:0;transform:translate3d(58%,0,0) rotate(11deg) scale(.92)}
+  9%{opacity:1}
+  70%{opacity:1;transform:translate3d(-2.4%,0,0) rotate(-1.5deg) scale(1.012)}
+  100%{opacity:1;transform:none}}
+@keyframes beamIn{
+  0%{opacity:0;transform:translate(-50%,-50%) scaleX(.04)}
+  26%{opacity:1;transform:translate(-50%,-50%) scaleX(1)}
+  62%{opacity:.92;transform:translate(-50%,-50%) scaleX(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.35)}}
+@keyframes frameDraw{
+  0%{opacity:0;clip-path:circle(0% at 27.9% 53.7%)}
+  5%{opacity:1;clip-path:circle(0% at 27.9% 53.7%)}
+  100%{opacity:1;clip-path:circle(86% at 27.9% 53.7%)}}
+@keyframes symIn{0%{opacity:0;transform:translateY(7%) scale(.82)}100%{opacity:1;transform:none}}
+@keyframes motionOut{0%{opacity:1}100%{opacity:0}}
+@keyframes plateIn{0%{opacity:0}100%{opacity:1}}
+.replay{display:block;margin:2px auto 0;background:none;border:0;color:rgba(255,255,255,.5);font-size:10.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;padding:6px 8px;transition:color .2s;opacity:0;animation:replayIn .5s ease 2.86s both}
 @keyframes replayIn{from{opacity:0}to{opacity:1}}
-.replay:hover{color:rgba(255,255,255,.72)}
+.replay:hover{color:#fff}
 .replay span{font-size:13px;line-height:1}
 
 .hero-kicker{display:inline-flex;align-items:center;gap:9px;margin-top:6px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.07em;color:var(--ice)}
@@ -500,13 +519,128 @@ button{font-family:inherit}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
   .hero .rv{opacity:1!important;transform:none!important;transition:none!important}
-  .mark .p-left,.mark .p-right,.mark .arc,.mark .gl,.mark .frame-path,.mark .frame-arrow,.mark .dot,.mark .flash{animation:none!important}
+  .mark-stage{animation:none!important;transform:none!important}
+  .mark .motion{display:none!important}
+  .mark .plate{opacity:1!important;animation:none!important}
   .mark-wrap{animation:none!important}
   .replay{opacity:1!important;animation:none!important}
-  .mark .p-left{transform:translate(238px,196px) rotate(7deg)}
-  .mark .p-right{transform:translate(402px,196px) rotate(-7deg)}
-  .mark .arc{opacity:0;stroke-dasharray:72;stroke-dashoffset:72}
 }
+/* ══════════════════════════════════════════════════════════════
+   다크 섹션 가독성 — 본문 7:1 이상 / 큰 제목 4.5:1 이상 (배경 대비 실측)
+   반투명(rgba 저알파) 글자는 쓰지 않는다.
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --d1:#FFFFFF;        /* 제목 */
+  --d2:#F7FAFF;        /* 본문 */
+  --d3:#E7EFFB;        /* 본문 보조 */
+  --d4:#DCE7F7;        /* 메타·작은 글씨 (최저 기준) */
+}
+/* 배경: 조금 더 어둡고 균일하게 */
+body{background:var(--night)}
+.hero{background:
+  radial-gradient(1100px 640px at 50% -8%,rgba(96,165,250,.15),transparent 62%),
+  radial-gradient(760px 520px at 8% 96%,rgba(96,165,250,.07),transparent 66%),
+  radial-gradient(600px 420px at 96% 22%,rgba(203,169,106,.06),transparent 70%),
+  linear-gradient(178deg,#080F1D 0%,#0A1729 46%,#0B1A30 100%)}
+.night{background:var(--night)}
+.cta{background:linear-gradient(150deg,#080F1D 0%,#123055 58%,#0B1A30 100%)}
+.contact-strip,.site-footer{background:var(--night-3)}
+
+/* 히어로 */
+.hero h1{color:var(--d1);text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.hero-lead{color:var(--d3);font-weight:500;letter-spacing:-.004em;line-height:1.86}
+.hero-lead b{color:var(--d1);font-weight:800}
+.hero-kicker{color:var(--d4);font-weight:700;letter-spacing:.06em}
+.hero-meta{color:var(--d4);font-weight:500;letter-spacing:.004em;font-size:13px}
+.hero-meta i{background:rgba(226,199,140,.9)}
+.stat-k{color:#CFE0F5;font-weight:700}
+.stat b{color:var(--d1)}
+.stat p{color:var(--d4);font-weight:500;line-height:1.62;letter-spacing:.004em}
+.stat b em{color:#EBCB91}
+
+/* 섹션 헤드 */
+.night .kicker{color:#D3E3F8;font-weight:700}
+.night .sec-head h2{color:var(--d1)}
+.night .sec-head p{color:var(--d3);font-weight:500;line-height:1.84}
+
+/* LAB LOG */
+.log-no{color:#CFE0F5;font-weight:700}
+.log h3{color:var(--d1)}
+.log p{color:var(--d3);font-weight:500;line-height:1.82}
+.log:hover .log-no{color:#EAF3FF}
+
+/* 학년별 과정 */
+.course-tag{color:#CFE0F5;font-weight:700}
+.course h3{color:var(--d1)}
+.course .cs{color:var(--d4);font-weight:600}
+.course ul li{color:var(--d3);font-weight:500;line-height:1.7}
+.course ul li::before{background:#BFD9F8;opacity:.85}
+
+/* 오답 관리 */
+.step b{color:#CFE2F8;opacity:1;font-weight:700}
+.step h4{color:var(--d1)}
+.step p{color:var(--d3);font-weight:500;line-height:1.74}
+.wrong-note{color:#D6E3F5;font-weight:500}
+
+/* 학습보고서 카드 */
+.app-card{background-color:#0B1527}
+.app-card p{color:var(--d3);font-weight:500}
+.app-card .tag{color:#DCE9F9;font-weight:700;border-color:rgba(198,219,246,.46)}
+
+/* CTA */
+.cta h2{color:var(--d1)}
+.cta p{color:var(--d3);font-weight:500}
+.cta-meta{color:#D6E3F5;font-weight:500}
+
+/* 컨택트 스트립 */
+.contact-inner p{color:var(--d1)}
+.contact-inner p small{color:var(--d4);font-weight:500}
+.chip{color:var(--d3);font-weight:600}
+
+/* 푸터 */
+.site-footer{color:#DCE7F7;font-weight:500}
+.footer-links{color:var(--d3);font-weight:600}
+.footer-links a:hover{color:#fff}
+.footer-info b{color:#fff}
+.copyright{color:#C7D5E8;font-weight:500}
+
+/* 헤더·버튼 (다크 위 글자) */
+.nav a{color:#E7EFFB;font-weight:600}
+.nav a:hover{color:#fff}
+.brand-txt span{color:#C6D6EC}
+.btn-line{color:var(--d2);border-color:rgba(255,255,255,.34);font-weight:700}
+.btn-line:hover{color:#fff;border-color:rgba(255,255,255,.62)}
+.btn-ghost-d{color:var(--d2);border-color:rgba(255,255,255,.34);font-weight:700}
+.btn-ghost-d:hover{color:#fff;border-color:rgba(255,255,255,.62)}
+.btn-white{color:#0A1830;font-weight:800}
+.replay{color:rgba(255,255,255,.72)}
+.replay:hover{color:#fff}
+
+/* 플로팅 독 (밝은 바탕) */
+.dock a{color:#2B3A4D;font-weight:700}
+.dock a:hover{color:#0A1830}
+.dock a.d-primary{background:#0B1A30;color:#fff;font-weight:800}
+
+/* 라이트 섹션 본문도 한 단계 진하게 */
+.about-copy p,.teacher-copy p,.report-points li,.faq .a,.hours{color:#33445A}
+.about-list li,.t-list li,.faq summary,.info-row dd,.qr-card strong{color:#0E2540}
+.sec-head p{color:#3B4C63}
+.addr-strip{color:#3B4C63}
+.info-row dt,.qr-card small,.info-row dd small,.teacher-id span{color:#41526B}
+.shot figcaption{color:#33445A}
+
+@media (max-width:720px){
+  .hero-lead{font-size:15.5px;line-height:1.84}
+  .stat p{font-size:12px;line-height:1.55}
+  .stat-k{font-size:10px;letter-spacing:.1em}
+  .log p{font-size:14.5px;line-height:1.8}
+  .hero-meta{font-size:12.5px}
+  .step p{font-size:14px}
+  .course ul li{font-size:14px}
+  .cta p{font-size:15px}
+  .copyright{font-size:11.5px}
+}
+
 </style>
 </head>
 <body>
@@ -515,7 +649,7 @@ button{font-family:inherit}
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="디알레고매쓰랩 수학학원 홈">
-      <span class="brand-logo"><img src="assets/logo-mark-clean.png" alt="디알레고매쓰랩 로고" width="30" height="25" /></span>
+      <span class="brand-logo"><img src="assets/hero/mark-from-full.webp" alt="디알레고매쓰랩 로고" width="30" height="27" /></span>
       <span class="brand-txt">
         <strong>디알레고매쓰랩</strong>
         <span>DIALEGO MATH LAB</span>
@@ -544,63 +678,29 @@ button{font-family:inherit}
     <div class="wrap hero-inner">
       <div class="mark-wrap">
         <div class="mark run" id="markStage">
-          <svg class="mark-svg" viewBox="0 0 640 420" role="img" aria-label="두 사람이 서로 다가가 대화를 나누고, 그 대화가 디알레고 로고로 완성되는 모션">
-            <defs>
-              <linearGradient id="gFigA" x1="0" y1="0" x2=".4" y2="1">
-                <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFD6F0"/>
-              </linearGradient>
-              <linearGradient id="gFigB" x1="0" y1="0" x2=".4" y2="1">
-                <stop offset="0" stop-color="#8FC2FF"/><stop offset="1" stop-color="#3E7CDF"/>
-              </linearGradient>
-              <linearGradient id="gFrame" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#BBD5F7"/><stop offset=".55" stop-color="#62A0F3"/><stop offset="1" stop-color="#2F65C9"/>
-              </linearGradient>
-              <radialGradient id="gFlash">
-                <stop offset="0" stop-color="#D9E8FF" stop-opacity=".9"/>
-                <stop offset=".55" stop-color="#7FB2F7" stop-opacity=".22"/>
-                <stop offset="1" stop-color="#7FB2F7" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-
-            <circle class="flash" cx="320" cy="196" r="200" fill="url(#gFlash)" />
-
-            <!-- 두 사람: 서로를 향해 기대어 서 있는 모습 -->
-            <g class="person p-left">
-              <path class="body" d="M 2 -96 C 26 -96 44 -78 46 -56 C 47 -46 44 -40 42 -34 C 40 -26 34 -20 30 -14 L 34 6 C 52 12 62 30 62 52 L 62 104 L -58 104 L -58 54 C -58 30 -46 12 -28 6 C -34 -6 -38 -20 -38 -38 C -38 -70 -20 -96 2 -96 Z" fill="url(#gFigA)" />
-            </g>
-            <g class="person p-right">
-              <g transform="scale(-1,1)">
-                <path class="body" d="M 2 -96 C 26 -96 44 -78 46 -56 C 47 -46 44 -40 42 -34 C 40 -26 34 -20 30 -14 L 34 6 C 52 12 62 30 62 52 L 62 104 L -58 104 L -58 54 C -58 30 -46 12 -28 6 C -34 -6 -38 -20 -38 -38 C -38 -70 -20 -96 2 -96 Z" fill="url(#gFigB)" />
-              </g>
-            </g>
-
-            <!-- 대화 -->
-            <g class="talk" fill="none">
-              <path class="arc" d="M 288 154 Q 320 126 352 154" stroke="#9CC4F2" stroke-width="2.6" stroke-linecap="round" />
-              <circle class="dot" cx="320" cy="141" r="3.4" fill="#D9E8FF" />
-            </g>
-
-            <!-- 수학 기호 -->
-            <g class="glyphs" font-family="'Times New Roman',Georgia,serif" text-anchor="middle">
-              <text class="gl gl-1" x="330" y="110" font-size="32" fill="#D8E5F6">π</text>
-              <text class="gl gl-2" x="320" y="180" font-size="34" fill="#93C4FF">∞</text>
-              <text class="gl gl-3" x="320" y="246" font-size="22" fill="#C3D8F1">×</text>
-              <text class="gl gl-4" x="322" y="304" font-size="28" fill="#93C4FF">∫</text>
-            </g>
-
-            <!-- 테두리(로고 프레임) -->
-            <g class="frame-g" fill="none" stroke="url(#gFrame)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-              <path class="frame-path" d="M 44 388 L 128 320 L 128 92 Q 128 70 150 70 L 550 70 Q 574 70 574 92 L 574 176 Q 574 196 552 196 L 512 196" />
-              <path class="frame-arrow" d="M 26 396 L 74 398 L 40 344 Z" fill="url(#gFrame)" stroke="none" />
-            </g>
-          </svg>
+          <div class="mark-stage">
+            <div class="motion" aria-hidden="true">
+              <div class="hero-glow"></div>
+              <img class="lay lay-black" src="assets/hero/black-fig.webp" alt="" width="663" height="518" decoding="async" />
+              <img class="lay lay-blue" src="assets/hero/blue-fig.webp" alt="" width="663" height="518" decoding="async" />
+              <span class="beam"></span>
+              <img class="lay lay-frame" src="assets/hero/frame.webp" alt="" width="663" height="518" decoding="async" />
+              <img class="lay lay-pi" src="assets/hero/sym-pi.webp" alt="" width="663" height="518" decoding="async" />
+              <img class="lay lay-inf" src="assets/hero/sym-inf.webp" alt="" width="663" height="518" decoding="async" />
+              <img class="lay lay-times" src="assets/hero/sym-times.webp" alt="" width="663" height="518" decoding="async" />
+              <img class="lay lay-int" src="assets/hero/sym-integral.webp" alt="" width="663" height="518" decoding="async" />
+            </div>
+            <div class="plate">
+              <img src="assets/logo-full-clean.png" alt="디알레고매쓰랩 로고 — 사각근호 안에 마주 본 두 도형과 π ∞ × ∫, 아래 :·DIΛLEGO 디알레고 매쓰랩" width="663" height="518" />
+            </div>
+          </div>
         </div>
         <button class="replay" id="replayMark" type="button">로고 모션 다시 보기 <span aria-hidden="true">↺</span></button>
       </div>
 
       <p class="hero-kicker rv d1">송도 1공구 · 해온프라자더파크 204호</p>
       <h1 class="rv d2">스스로 풀고,<br />끝까지 책임지는 수학</h1>
-      <p class="hero-lead rv d3">초·중·고 내신과 수능을 원장이 직접 가르칩니다. 감에 의존하지 않는 1:1 밀착 관리로, 아이가 넘긴 문제까지 끝까지 따라갑니다.</p>
+      <p class="hero-lead rv d3">초·중·고 내신과 수능을 원장이 직접 <b>발문형 판서수업</b>으로 가르칩니다. 질문으로 끌어내고, 수업과 자습의 학습 과정을 밀착 관리해 넘긴 문제까지 끝까지 따라갑니다.</p>
       <div class="hero-actions rv d4">
         <a class="btn btn-ice" href="https://talk.naver.com/wjsrirq" target="_blank" rel="noopener">
           네이버 톡톡으로 상담하기
@@ -623,9 +723,9 @@ button{font-family:inherit}
           <p>가르치는 사람이 끝까지 봅니다</p>
         </div>
         <div class="stat">
-          <span class="stat-k">02 / 1:1 밀착</span>
-          <b>학생마다 다른 순서</b>
-          <p>진단평가로 출발점을 확인합니다</p>
+          <span class="stat-k">02 / 발문형 판서수업</span>
+          <b>질문으로 끌어냅니다</b>
+          <p>답을 먼저 주지 않습니다</p>
         </div>
         <div class="stat">
           <span class="stat-k">03 / 월 4쪽</span>
@@ -709,7 +809,7 @@ button{font-family:inherit}
         <article class="log reveal">
           <span class="log-no">LOG 01</span>
           <h3>정답보다 과정</h3>
-          <p>풀이 과정이 노트에 남는 수업입니다. 맞힌 문제도 왜 그렇게 풀었는지 설명하게 합니다. 설명이 막히는 지점이 곧 다시 봐야 할 개념입니다.</p>
+          <p>질문으로 끌어내고, 풀이 과정이 노트에 남는 수업입니다. 맞힌 문제도 왜 그렇게 풀었는지 설명하게 합니다. 설명이 막히는 지점이 곧 다시 봐야 할 개념입니다.</p>
         </article>
         <article class="log reveal">
           <span class="log-no">LOG 02</span>
@@ -766,7 +866,7 @@ button{font-family:inherit}
           <ul class="t-list">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-              학생별 맞춤 커리큘럼과 1:1 밀착 관리
+              발문형 판서수업과 수업·자습 학습 과정의 밀착 관리
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -783,7 +883,7 @@ button{font-family:inherit}
   </section>
 
   <!-- ═══ COURSES ═══ -->
-  <section class="section night" id="courses" style="background:linear-gradient(180deg,#0B1527,#0E1F3C 70%,#0B1527)">
+  <section class="section night" id="courses" style="background:linear-gradient(180deg,#080F1D,#0B1A30 70%,#080F1D)">
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">04 · 학년별 과정</span>
@@ -1136,7 +1236,7 @@ button{font-family:inherit}
   requestAnimationFrame(function(){
     hero.classList.add('rv-ready');
     rv.forEach(function(el, i){
-      setTimeout(function(){ el.classList.add('in'); }, 2180 + i*110);
+      setTimeout(function(){ el.classList.add('in'); }, 2560 + i*110);
     });
   });
 
