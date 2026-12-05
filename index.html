@@ -124,7 +124,8 @@ button{font-family:inherit}
 .hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:38px;padding-bottom:14px}
 
 /* 로고 모션 */
-.mark-wrap{position:relative;width:clamp(258px,31vw,348px);margin:0 auto}
+.mark-wrap{position:relative;width:clamp(258px,31vw,348px);margin:0 auto;animation:markSettle .9s cubic-bezier(.22,.8,.2,1) 1.9s both}
+@keyframes markSettle{from{transform:translateY(18vh) scale(1.16)}to{transform:translateY(0) scale(1)}}
 .mark{width:100%;aspect-ratio:640/420}
 .mark-svg{width:100%;height:100%;display:block;overflow:visible}
 .mark .head,.mark .body{stroke-linecap:round}
@@ -166,7 +167,8 @@ button{font-family:inherit}
 @keyframes flash{0%{opacity:0;transform:scale(.7)}38%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
 .mark .arc{transform-box:fill-box;transform-origin:center}
 
-.replay{display:block;margin:-4px auto 0;background:none;border:0;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;padding:5px 8px;transition:color .2s}
+.replay{display:block;margin:-4px auto 0;background:none;border:0;color:rgba(255,255,255,.42);font-size:10.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;padding:5px 8px;transition:color .2s;opacity:0;animation:replayIn .5s ease 2.55s both}
+@keyframes replayIn{from{opacity:0}to{opacity:1}}
 .replay:hover{color:rgba(255,255,255,.72)}
 .replay span{font-size:13px;line-height:1}
 
@@ -499,6 +501,8 @@ button{font-family:inherit}
   .reveal{opacity:1;transform:none;transition:none}
   .hero .rv{opacity:1!important;transform:none!important;transition:none!important}
   .mark .p-left,.mark .p-right,.mark .arc,.mark .gl,.mark .frame-path,.mark .frame-arrow,.mark .dot,.mark .flash{animation:none!important}
+  .mark-wrap{animation:none!important}
+  .replay{opacity:1!important;animation:none!important}
   .mark .p-left{transform:translate(238px,196px) rotate(7deg)}
   .mark .p-right{transform:translate(402px,196px) rotate(-7deg)}
   .mark .arc{opacity:0;stroke-dasharray:72;stroke-dashoffset:72}
