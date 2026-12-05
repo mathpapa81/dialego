@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>디알레고매쓰랩 수학학원 | 송도 1공구 중·고등 내신·수능 원장 직강</title>
-<meta name="description" content="인천 연수구 송도 1공구 해온프라자더파크 204호, 디알레고매쓰랩 수학학원. 초·중·고 내신과 수능을 원장이 직접 가르치고, 매달 4쪽 학습보고서와 3단계 오답 관리로 끝까지 책임집니다." />
+<meta name="description" content="인천 연수구 송도 1공구 해온프라자더파크 204호, 디알레고매쓰랩 수학학원. 초·중·고 내신과 수능을 원장이 직접 가르치고, 매달 학습보고서와 3단계 오답 관리로 끝까지 책임집니다." />
 <meta name="theme-color" content="#0B1527" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="디알레고매쓰랩 수학학원 | 스스로 풀고, 끝까지 책임지는 수학" />
-<meta property="og:description" content="송도 1공구 해온프라자더파크 204호 · 초·중·고 내신·수능 원장 직강 · 매달 4쪽 학습보고서 · 3단계 오답 관리" />
+<meta property="og:description" content="송도 1공구 해온프라자더파크 204호 · 초·중·고 내신·수능 원장 직강 · 매달 학습보고서 · 3단계 오답 관리" />
 <meta property="og:url" content="https://mathpapa81.github.io/dialego/" />
 <meta property="og:image" content="https://mathpapa81.github.io/dialego/assets/hero-sign.jpg" />
 <meta property="og:image:width" content="1400" />
@@ -217,13 +217,7 @@ button{font-family:inherit}
 .stat p{font-size:12.5px;color:rgba(226,236,250,.46);margin-top:5px;line-height:1.6}
 .stat b em{font-style:normal;color:var(--gold)}
 
-/* hero 텍스트 등장 */
-.hero.rv-ready .rv{opacity:0}
-.hero.rv-ready .rv.in{opacity:1;transform:none}
-.hero .rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.hero.rv-ready .rv{transform:translateY(16px)}
-.hero.rv-ready .rv.in{transform:none}
-.hero.rv-ready .rv:nth-of-type(1){transition-delay:.0s}
+/* hero 텍스트는 첫 페인트부터 바로 보인다 — 등장 모션은 로고만 */
 
 /* ───────── 공용 섹션 ───────── */
 .section{padding:104px 0;position:relative}
@@ -519,7 +513,6 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none;transition:none}
-  .hero .rv{opacity:1!important;transform:none!important;transition:none!important}
   .mark-stage,.mark .lay,.mark .hero-glow,.mark .beam{animation:none!important}
   .mark .motion{display:none!important}
   .mark .plate{clip-path:none!important;animation:none!important}
@@ -699,17 +692,17 @@ body{background:var(--night)}
         <button class="replay" id="replayMark" type="button">로고 모션 다시 보기 <span aria-hidden="true">↺</span></button>
       </div>
 
-      <p class="hero-kicker rv d1">송도 1공구 · 해온프라자더파크 204호</p>
-      <h1 class="rv d2">스스로 풀고,<br />끝까지 책임지는 수학</h1>
-      <p class="hero-lead rv d3">초·중·고 내신과 수능을 원장이 직접 <b>발문형 판서수업</b>으로 가르칩니다. 질문으로 끌어내고, 수업과 자습의 학습 과정을 밀착 관리해 넘긴 문제까지 끝까지 따라갑니다.</p>
-      <div class="hero-actions rv d4">
+      <p class="hero-kicker">송도 1공구 · 해온프라자더파크 204호</p>
+      <h1>스스로 풀고,<br />끝까지 책임지는 수학</h1>
+      <p class="hero-lead">초·중·고 내신과 수능을 원장이 직접 <b>발문형 판서수업</b>으로 가르칩니다. 질문으로 끌어내고, 수업과 자습의 학습 과정을 밀착 관리해 넘긴 문제까지 끝까지 따라갑니다.</p>
+      <div class="hero-actions">
         <a class="btn btn-ice" href="https://talk.naver.com/wjsrirq" target="_blank" rel="noopener">
           네이버 톡톡으로 상담하기
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-line" href="#lab">디알레고 둘러보기</a>
       </div>
-      <div class="hero-meta rv d5">
+      <div class="hero-meta">
         <span><i></i>동부교육지원청 제4283호</span>
         <span><i></i>월–금 15:30–23:00</span>
         <span><i></i>토·일 09:00–23:00</span>
@@ -717,7 +710,7 @@ body{background:var(--night)}
     </div>
 
     <div class="wrap">
-      <div class="stats rv d5">
+      <div class="stats">
         <div class="stat">
           <span class="stat-k">01 / 원장 직강</span>
           <b>수업부터 관리까지</b>
@@ -729,14 +722,14 @@ body{background:var(--night)}
           <p>답을 먼저 주지 않습니다</p>
         </div>
         <div class="stat">
-          <span class="stat-k">03 / 월 4쪽</span>
+          <span class="stat-k">03 / 매달</span>
           <b>학습보고서</b>
-          <p>매달 학부모님께 그대로</p>
+          <p>학부모님께 그대로 전달</p>
         </div>
         <div class="stat">
           <span class="stat-k">04 / 3단계</span>
           <b>오답 관리</b>
-          <p>다시 풀기 · 유사문항 · 자동 채점</p>
+          <p>풀이 점검 · 숫자변형 · 재확인</p>
         </div>
       </div>
     </div>
@@ -757,7 +750,7 @@ body{background:var(--night)}
           </p>
           <p>
             수업이 끝난 뒤가 더 중요합니다. 오늘 배운 개념이 노트에 남았는지, 틀린 문제를 다시 풀었는지,
-            다음 수업 전에 무엇을 가져와야 하는지까지 확인합니다. 그 기록이 매달 학부모님께 4쪽의 학습보고서로 돌아갑니다.
+            다음 수업 전에 무엇을 가져와야 하는지까지 확인합니다. 그 기록이 매달 학부모님께 학습보고서로 돌아갑니다.
           </p>
           <ul class="about-list">
             <li>
@@ -819,13 +812,13 @@ body{background:var(--night)}
         </article>
         <article class="log reveal">
           <span class="log-no">LOG 03</span>
-          <h3>틀린 문제는 그날로</h3>
-          <p>다시 풀기 → 오답 유사 문항 → 자동 채점, 3단계로 같은 유형을 끝까지 확인합니다. 맞혀야 다음으로 넘어갑니다.</p>
+          <h3>틀린 문제는 끝까지</h3>
+          <p>풀이가 어디서 막혔는지부터 보고, 숫자를 바꾼 문제로 혼자 풀 수 있는지 확인합니다. 시간이 지나 다시 막히면 다음 수업이나 클리닉에서 한 번 더 봅니다.</p>
         </article>
         <article class="log reveal">
           <span class="log-no">LOG 04</span>
           <h3>학부모님과 같은 화면</h3>
-          <p>매달 4쪽 학습보고서와 어머님용 학습 안내 웹앱으로, 궁금한 것을 바로 확인하실 수 있습니다. 아이가 무엇을 하고 있는지 숨기지 않습니다.</p>
+          <p>매달 학습보고서와 어머님용 학습 안내 웹앱으로, 궁금한 것을 바로 확인하실 수 있습니다. 아이가 무엇을 하고 있는지 숨기지 않습니다.</p>
         </article>
         <article class="log reveal">
           <span class="log-no">LOG 05</span>
@@ -919,7 +912,7 @@ body{background:var(--night)}
           <ul>
             <li>내신 대비와 수능 대비를 함께</li>
             <li>자체 제작 모의고사로 실전 점검</li>
-            <li>오답 유사 문항으로 취약 유형 반복</li>
+            <li>숫자변형 문제로 취약 유형 반복</li>
           </ul>
         </article>
       </div>
@@ -931,17 +924,17 @@ body{background:var(--night)}
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">05 · 학습보고서</span>
-        <h2>매달 4쪽,<br />집으로 오는 수업 기록</h2>
-        <p>그 달의 학습 현황과 진단평가, 다시 풀기·오답 유사 문항 결과, 다음 달 계획까지. 학부모님이 궁금해하실 것을 먼저 정리해 보내드립니다.</p>
+        <h2>매달 학습보고서,<br />집으로 오는 수업 기록</h2>
+        <p>그 달의 학습 현황과 진단평가, 다시 풀기·숫자변형 확인 결과, 다음 달 계획까지. 학부모님이 궁금해하실 것을 먼저 정리해 보내드립니다.</p>
       </div>
 
       <div class="report-grid">
         <div class="reveal">
           <ul class="report-points">
-            <li><b>1쪽</b>학습 현황 요약 — 출석일, 학습 문항, 진단평가 평균</li>
-            <li><b>2쪽</b>틀린 문제와 취약 유형 분석</li>
-            <li><b>3쪽</b>수업별 밀착기록과 종합 총평</li>
-            <li><b>4쪽</b>다음 달·방학 학습 계획</li>
+            <li><b>현황</b>학습 현황 요약 — 출석일, 학습 문항, 진단평가 평균</li>
+            <li><b>오답</b>틀린 문제와 취약 유형 분석</li>
+            <li><b>기록</b>수업별 밀착기록과 종합 총평</li>
+            <li><b>계획</b>다음 달·방학 학습 계획</li>
           </ul>
 
           <div class="app-card">
@@ -984,8 +977,8 @@ body{background:var(--night)}
       <div class="reveal">
         <span class="kicker">06 · 오답 관리</span>
         <div class="sec-head">
-          <h2 style="margin-top:16px">틀린 문제를<br />그날로 끝내는 3단계</h2>
-          <p>디알레고 노트에 풀이 과정이 남고, 다시 풀기와 오답 유사 문항으로 같은 유형을 한 번 더 확인합니다. 결과는 앱에 쌓여 다음 수업으로 이어집니다.</p>
+          <h2 style="margin-top:16px">틀린 문제를<br />끝까지 확인하는 3단계</h2>
+          <p>디알레고 노트에 풀이 과정이 남습니다. 막힌 지점부터 짚고, 숫자를 바꾼 문제로 혼자 풀 수 있는지 확인하고, 시간이 지나 다시 막히면 다음 수업이나 클리닉에서 한 번 더 봅니다. 결과는 앱에 쌓여 학습보고서로 이어집니다.</p>
         </div>
         <div style="margin-top:28px">
           <a class="btn btn-white" href="https://mathpapa81.github.io/dialego-wrong-answer/" target="_blank" rel="noopener">
@@ -1000,22 +993,22 @@ body{background:var(--night)}
         <div class="step">
           <b>STEP 01</b>
           <div>
-            <h4>다시 풀기</h4>
-            <p>수업 전, 틀린 문제를 그 자리에서 다시 풉니다. 정답보다 풀이 과정이 노트에 남았는지를 봅니다.</p>
+            <h4>풀이 점검</h4>
+            <p>틀린 문제는 정답부터 보지 않고, 풀이가 어디서 막혔는지부터 봅니다. 과정이 노트에 남았는지도 함께 확인합니다.</p>
           </div>
         </div>
         <div class="step">
           <b>STEP 02</b>
           <div>
-            <h4>오답 유사 문항</h4>
-            <p>같은 유형을 새 문제로 한 번 더 풉니다. 맞혀야 넘어갑니다.</p>
+            <h4>숫자변형 확인</h4>
+            <p>다시 푼 뒤 숫자를 바꾼 문제로 혼자 풀 수 있는지 확인합니다. 맞힌 것으로 끝내지 않고, 설명할 수 있는지를 봅니다.</p>
           </div>
         </div>
         <div class="step">
           <b>STEP 03</b>
           <div>
-            <h4>자동 채점과 기록</h4>
-            <p>채점 결과와 오답 사진이 앱에 쌓여, 다음 수업과 학습보고서로 이어집니다.</p>
+            <h4>수업·클리닉 재확인</h4>
+            <p>시간이 지나도 다시 막히는 문제는 다음 수업이나 클리닉에서 한 번 더 봅니다. 채점 결과와 사진은 앱에 쌓여 학습보고서로 이어집니다.</p>
           </div>
         </div>
       </div>
@@ -1044,11 +1037,11 @@ body{background:var(--night)}
         </details>
         <details>
           <summary><span class="q">Q</span>학습보고서는 어떻게 받나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="a">매달 4쪽 분량의 학습보고서를 보내드립니다. 어머님용 학습 안내 웹앱에서도 수업·숙제·진단평가·오답 기록을 확인하실 수 있습니다.</div>
+          <div class="a">매달 학습보고서를 보내드립니다. 어머님용 학습 안내 웹앱에서도 수업·숙제·진단평가·오답 기록을 확인하실 수 있습니다.</div>
         </details>
         <details>
           <summary><span class="q">Q</span>오답 관리는 어떻게 하나요?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="a">다시 풀기 → 오답 유사 문항 → 자동 채점의 3단계로 진행합니다. 채점 결과가 앱에 기록되어 다음 수업과 학습보고서로 이어집니다.</div>
+          <div class="a">풀이 점검 → 숫자변형 확인 → 수업·클리닉 재확인의 3단계로 진행합니다. 풀이가 어디서 막혔는지부터 보고, 숫자를 바꾼 문제로 혼자 풀 수 있는지 확인한 뒤, 시간이 지나 다시 막히면 다음 수업이나 클리닉에서 한 번 더 봅니다. 채점 결과는 앱에 기록되어 학습보고서로 이어집니다.</div>
         </details>
         <details>
           <summary><span class="q">Q</span>상담은 어떻게 신청하나요?<span class="plus" aria-hidden="true"></span></summary>
@@ -1227,16 +1220,6 @@ body{background:var(--night)}
   } else {
     items.forEach(function(el){ el.classList.add('in'); });
   }
-
-  /* 히어로 텍스트: 로고 모션이 끝난 뒤 한 줄씩 */
-  var hero = document.querySelector('.hero');
-  var rv = hero.querySelectorAll('.rv');
-  requestAnimationFrame(function(){
-    hero.classList.add('rv-ready');
-    rv.forEach(function(el, i){
-      setTimeout(function(){ el.classList.add('in'); }, 2420 + i*110);
-    });
-  });
 
   /* 로고 모션 다시 보기 */
   var stage = document.getElementById('markStage');
